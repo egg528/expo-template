@@ -1,0 +1,18 @@
+{
+  "common": {
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "home": {
+    "title": "Home",
+    "welcome": "Welcome to Expo Template"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Configure your app here"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "goHome": "Go to Home"
+  }
+}

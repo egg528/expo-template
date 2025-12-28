@@ -1,10 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 export default function SettingsScreen() {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Settings</Text>
-      <Text style={styles.subtitle}>Configure your app here</Text>
+      <Text style={styles.title}>{t('settings.title')}</Text>
+      <Text style={styles.subtitle}>{t('settings.description')}</Text>
     </View>
   );
 }

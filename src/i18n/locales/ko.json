@@ -1,0 +1,18 @@
+{
+  "common": {
+    "home": "홈",
+    "settings": "설정"
+  },
+  "home": {
+    "title": "홈",
+    "welcome": "Expo 템플릿에 오신 것을 환영합니다"
+  },
+  "settings": {
+    "title": "설정",
+    "description": "앱을 설정하세요"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "goHome": "홈으로 이동"
+  }
+}
