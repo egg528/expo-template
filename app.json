@@ -33,10 +33,10 @@
         "expo-router",
         {
           "origin": "https://expo-template.dev",
-          "root": "./src/app",
-          "typedRoutes": true
+          "root": "./src/app"
         }
-      ]
+      ],
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true
