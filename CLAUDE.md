@@ -26,10 +26,12 @@ This is an Expo SDK 57 template project using **Expo Router** for file-based rou
 
 - React Native 0.86 + React 19.2
 - Expo Router 57.x (file-based routing, typed routes enabled; no react-navigation dependency since SDK 56)
+- NativeWind v4 (tailwindcss v3) + class-variance-authority — 산다 팔레트 디자인 시스템
+- Pretendard fonts (expo-font) + lucide-react-native icons
 - i18next v26 + react-i18next v17 (internationalization)
 - TypeScript 6.0 with strict mode
 - New Architecture (the only supported option since SDK 55)
-- ESLint 9 flat config (`eslint-config-expo`) + Prettier
+- ESLint 9 flat config (`eslint-config-expo`) + Prettier (+ tailwindcss class sorting)
 - jest-expo + @testing-library/react-native v14
 
 ### Project Structure
@@ -45,15 +47,22 @@ src/
 │       ├── index.tsx    # "/" - Home tab
 │       └── settings.tsx # "/settings" - Settings tab
 ├── __tests__/           # Tests (kept out of src/app so they are not treated as routes)
+├── components/
+│   ├── ui/              # Design-system primitives: text(variant scale), button(CVA), card
+│   └── ...              # Shell components: NavHeader, BottomCTA, EmptyState, Segmented
+├── lib/
+│   ├── theme.ts         # THEME(JS color mirror) + NAV_THEME(expo-router ThemeProvider)
+│   └── utils.ts         # cn() — clsx + tailwind-merge (custom rounded tokens registered)
 ├── i18n/                # Internationalization
 │   ├── index.ts         # i18n configuration (createInstance)
 │   ├── i18next.d.ts     # TypeScript declarations (en.json is the schema)
 │   └── locales/         # Translation files (en.json, ko.json)
-├── components/          # Reusable UI components
 ├── hooks/               # Custom React hooks
 ├── utils/               # Utility functions
 └── constants/           # Constants and config values
 ```
+
+Root configs: `global.css`(design tokens) · `tailwind.config.js` · `metro.config.js`(NativeWind + svg-transformer) · `babel.config.js` · `components.json`(react-native-reusables CLI) · `nativewind-env.d.ts`
 
 ### Routing Conventions
 
@@ -86,16 +95,28 @@ const { t } = useTranslation();
 - Add translations to `src/i18n/locales/{lang}.json` — add new keys to **en.json first** (it is the TypeScript schema via `i18next.d.ts`), then mirror in ko.json
 - Device language is auto-detected via `expo-localization`
 
+### Design System (NativeWind v4)
+
+- **Use tokens only** — style with `className` and design tokens (`bg-surface`, `text-ink-2`, `rounded-card`, `bg-brand-soft`, …). Never hardcode hex in components; where `className` can't reach (SVG, inline styles, nav theme), use `THEME` from `@/lib/theme`.
+- **Token sync (3 places)**: the 산다 palette lives in `global.css` (shadcn HSL vars) ↔ `tailwind.config.js` (named tokens) ↔ `src/lib/theme.ts` (JS mirror). Changing a color means updating all three together.
+- **Third-party components** (anything not a core RN component): `className` is not guaranteed to work (cssInterop) — pass `style` instead.
+- **Merging classes**: always `cn()` from `@/lib/utils` — custom `rounded-card/field` tokens are registered so merges don't drop them.
+- **Typography**: use `<Text variant="...">` from `@/components/ui/text` (9-variant Pretendard scale) — don't set `fontFamily` ad hoc.
+- Light-only palette (`userInterfaceStyle: "light"`). Dark mode would be added by extending the CSS variable layer (`.dark`), not by scattering conditionals.
+- More shadcn-style components can be scaffolded with the react-native-reusables CLI (`components.json` is configured).
+
 ### Testing
 
 - Test files live in `src/__tests__/` (never inside `src/app/` — Expo Router would treat them as routes)
 - `@testing-library/react-native` v14: `render` is **async** — always `await render(<Component />)`
 - Import `@/i18n` in tests that render components using `useTranslation`
+- NativeWind style assertions (`toHaveStyle` against tailwind classes) are unreliable under jest — assert on rendered content and accessibility roles instead
 
 ### Pitfalls
 
 - **Native packages**: add them with `npx expo install <pkg>` only — never `npm install <pkg>@latest`. `expo install` pins the SDK-compatible version.
 - **Hermes Intl (iOS)**: `Intl.NumberFormat.prototype.formatToParts` is NOT implemented on iOS Hermes — never use it. Use `.format()` and parse the resulting string if needed.
+- **reanimated + Hermes V1 (SDK 57)**: known memory regression (~0.5MB debug data per worklet function; fixed in RN 0.87). reanimated is here as NativeWind's peer — fine as-is, but avoid defining many custom worklets until the SDK 58 upgrade.
 
 ### Config Notes (SDK 55+)
 
