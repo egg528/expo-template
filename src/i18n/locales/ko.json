@@ -1,7 +1,8 @@
 {
   "common": {
     "home": "홈",
-    "settings": "설정"
+    "settings": "설정",
+    "back": "뒤로"
   },
   "home": {
     "title": "홈",

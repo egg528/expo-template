@@ -1,7 +1,8 @@
 {
   "common": {
     "home": "Home",
-    "settings": "Settings"
+    "settings": "Settings",
+    "back": "Back"
   },
   "home": {
     "title": "Home",
