@@ -18,6 +18,7 @@ npx expo start --clear # Clear cache and start
 This is an Expo SDK 54 template project using **Expo Router v6** for file-based routing.
 
 ### Key Stack
+
 - React Native 0.81.5 + React 19
 - Expo Router v6 (file-based routing, typed routes enabled)
 - i18next + react-i18next (internationalization)
@@ -47,24 +48,30 @@ src/
 ```
 
 ### Routing Conventions
+
 - `_layout.tsx`: Defines navigator for sibling routes
 - `(folder)`: Route group - groups routes without affecting URL
 - `[param].tsx`: Dynamic route segment
 - `+not-found.tsx`: Catch-all 404 page
 
 ### Import Aliases
+
 Use `@/*` for absolute imports from `src/`:
+
 ```typescript
 import { Button } from '@/components/Button';
 ```
 
 ### Internationalization (i18n)
+
 Use `useTranslation` hook for translations:
+
 ```typescript
 import { useTranslation } from 'react-i18next';
 
 const { t } = useTranslation();
 <Text>{t('home.title')}</Text>
 ```
+
 - Add translations to `src/i18n/locales/{lang}.json`
 - Device language is auto-detected via `expo-localization`
