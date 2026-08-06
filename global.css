@@ -1,3 +1,35 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * 디자인 토큰 — 산다 팔레트 (라이트 전용).
+ * shadcn 시맨틱 변수(RNR 컴포넌트가 bg-primary 등으로 사용)를 산다 값으로 매핑.
+ * HSL 채널은 아래 hex와 라운드트립 검증됨.
+ *   브랜드 = 스카이블루 #0DAAE8 · destructive = 핑크 #FB1C7D · secondary = 차콜 #374151 · 쿨그레이.
+ * named 토큰(ink/brand/down/milestone…)은 tailwind.config, JS 값은 src/lib/theme.ts 에 동일하게.
+ */
+@layer base {
+  :root {
+    --background: 210 20% 98%; /* #F9FAFB 화면 배경 */
+    --foreground: 220.9 39.3% 11%; /* #111827 ink */
+    --card: 0 0% 100%; /* #FFFFFF surface */
+    --card-foreground: 220.9 39.3% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220.9 39.3% 11%;
+    --primary: 197 89.4% 48%; /* 스카이블루 #0DAAE8 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216.9 19.1% 26.7%; /* 차콜 #374151 (secondary 버튼) */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 14.3% 95.9%; /* #F3F4F6 sunken */
+    --muted-foreground: 220 8.9% 46.1%; /* #6B7280 ink-3 */
+    --accent: 220 14.3% 95.9%; /* #F3F4F6 (hover/press bg) */
+    --accent-foreground: 220.9 39.3% 11%;
+    --destructive: 333.9 96.5% 54.7%; /* 핑크 #FB1C7D */
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%; /* #E5E7EB */
+    --input: 220 13% 91%;
+    --ring: 197 89.4% 48%; /* 스카이블루 */
+    --radius: 0.625rem;
+  }
+}
