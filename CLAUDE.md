@@ -95,7 +95,7 @@ const { t } = useTranslation();
 - `newArchEnabled` and `android.edgeToEdgeEnabled` no longer exist in app.json (both are mandatory now)
 - Splash screen is configured via the `expo-splash-screen` config plugin, not a top-level `splash` key
 - `tsconfig.json` must not use `baseUrl` (removed in TypeScript 7; `paths` resolve relative to the tsconfig)
-- `.npmrc` pins the public npm registry (personal project; not the Daangn internal proxy)
+- Never add registry or proxy configuration to this repo (no `registry=` lines in `.npmrc`) — registry selection is a per-machine concern, not a project concern
 
 ## CI
 
