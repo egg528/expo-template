@@ -20,12 +20,12 @@ npx expo start --clear # Clear cache and start
 
 ## Architecture
 
-This is an Expo SDK 57 template project using **Expo Router** for file-based routing.
+This is an Expo SDK 58 template project using **Expo Router** for file-based routing.
 
 ### Key Stack
 
-- React Native 0.86 + React 19.2
-- Expo Router 57.x (file-based routing, typed routes enabled; no react-navigation dependency since SDK 56)
+- React Native 0.88 + React 19.3
+- Expo Router 58.x (file-based routing, typed routes enabled; no react-navigation dependency since SDK 56)
 - NativeWind v4 (tailwindcss v3) + class-variance-authority — 산다 팔레트 디자인 시스템
 - Pretendard fonts (expo-font) + lucide-react-native icons
 - i18next v26 + react-i18next v17 (internationalization)
@@ -116,7 +116,6 @@ const { t } = useTranslation();
 
 - **Native packages**: add them with `npx expo install <pkg>` only — never `npm install <pkg>@latest`. `expo install` pins the SDK-compatible version.
 - **Hermes Intl (iOS)**: `Intl.NumberFormat.prototype.formatToParts` is NOT implemented on iOS Hermes — never use it. Use `.format()` and parse the resulting string if needed.
-- **reanimated + Hermes V1 (SDK 57)**: known memory regression (~0.5MB debug data per worklet function; fixed in RN 0.87). reanimated is here as NativeWind's peer — fine as-is, but avoid defining many custom worklets until the SDK 58 upgrade.
 
 ### Config Notes (SDK 55+)
 
